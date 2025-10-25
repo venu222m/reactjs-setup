@@ -1,0 +1,65 @@
+🧩 Step 1: Update your Ubuntu system
+sudo apt update && sudo apt upgrade -y
+
+🧰 Step 2: Install Node.js and npm
+
+React requires Node.js and npm (Node Package Manager).
+
+sudo apt install -y curl
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+node -v
+npm -v
+
+
+✅ You should see Node and npm versions printed.
+
+⚛️ Step 3: Create a new React app
+npx create-react-app my-react-app
+cd my-react-app
+
+▶️ Step 4: Run the app locally
+npm start
+
+
+By default, it runs on localhost:3000, but it’s not accessible outside yet.
+
+Press Ctrl+C to stop it after confirming it works.
+
+🌐 Step 5: Make React accessible externally
+Edit the start script to listen on all interfaces:
+
+In your package.json, find this line:
+
+"start": "react-scripts start",
+
+
+Change it to:
+
+"start": "HOST=0.0.0.0 react-scripts start",
+
+
+Then run:
+
+npm start
+
+🔥 Step 6: Open firewall port
+
+If using UFW firewall, open port 3000:
+
+sudo ufw allow 3000
+sudo ufw reload
+
+🌍 Step 7: Access it from outside
+
+Find your server’s public IP:
+
+curl ifconfig.me
+
+
+Now open this URL in your browser:
+
+http://<your-server-public-ip>:3000
+
+
+✅ You should see your React app running!
